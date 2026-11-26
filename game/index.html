@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SELAT API — game terbang di selat vulkanik</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud" style="display:none">
+  <div id="mission-panel" class="panel">
+    <div id="mission-name">SORTIE 1 · RING RUN</div>
+    <div id="mission-objective">Terbang melalui 8 ring.</div>
+    <div id="mission-stats">
+      <span id="mission-progress">RINGS 0/8</span>
+      <span id="mission-timer">00:00</span>
+      <span id="mission-score">00000</span>
+    </div>
+  </div>
+
+  <div id="compass-wrap">
+    <canvas id="compass" width="340" height="34"></canvas>
+    <div id="hdg-box">000°</div>
+  </div>
+
+  <div id="tape-left" class="tape">
+    <canvas id="tape-speed" width="76" height="240"></canvas>
+    <div class="tape-label">SPD KT</div>
+    <div id="speed-box" class="tape-box">000</div>
+  </div>
+  <div id="tape-right" class="tape">
+    <canvas id="tape-alt" width="76" height="240"></canvas>
+    <div class="tape-label">ALT FT</div>
+    <div id="alt-box" class="tape-box">0000</div>
+  </div>
+
+  <div id="attitude-wrap">
+    <canvas id="attitude" width="118" height="118"></canvas>
+    <div id="stall-lamp">STALL</div>
+  </div>
+
+  <div id="systems" class="panel">
+    <div class="sys-row"><span>THR</span><div class="bar"><div id="thr-bar"></div></div></div>
+    <div class="sys-row"><span>FUEL</span><div class="bar"><div id="fuel-bar"></div></div></div>
+    <div class="sys-row"><span>HULL</span><div class="bar"><div id="hull-bar"></div></div></div>
+    <div class="sys-row lamps">
+      <span id="gear-lamp" class="lamp">GEAR ▲</span>
+      <span class="lamp on">PK-SLA</span>
+    </div>
+  </div>
+
+  <div id="minimap-wrap">
+    <canvas id="minimap" width="150" height="150"></canvas>
+    <div class="map-label">SELAT API · N ↑</div>
+  </div>
+
+  <div id="banner" style="opacity:0">
+    <div id="banner-title">RING 1/8</div>
+    <div id="banner-sub">+250</div>
+  </div>
+
+  <div id="glide-wrap" class="panel" style="display:none">
+    <canvas id="glidepath" width="248" height="104"></canvas>
+    <div id="glide-verdict">—</div>
+  </div>
+  <div id="reticle"></div>
+</div>
+
+<!-- ======================= TITLE ======================= -->
+<div id="title-screen" class="overlay">
+  <div class="title-card">
+    <div class="title-kicker">TIGA SORTIE DI ATAS SELAT VULKANIK</div>
+    <h1>SELAT <span>API</span></h1>
+    <p class="title-sub">Jet SELAT AIR lepas landas dari Bandara Selat Api saat matahari
+      terbenam: menyusuri ring di selat vulkanik, menjatuhkan bantuan di pesisir Karang,
+      lalu pulang mendarat pada cahaya terakhir. Bahan bakar dan lambung adalah keputusanmu.</p>
+    <div id="mission-cards"></div>
+    <div class="controls">
+      <span><b>↑ ↓ ← →</b> / <b>W A S D</b> pitch &amp; roll</span>
+      <span><b>Shift / Ctrl</b> throttle</span>
+      <span><b>Spasi</b> jatuhkan peti</span>
+      <span><b>G</b> gear</span>
+      <span><b>P</b> jeda</span>
+      <span><b>R</b> ulang sortie</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= PAUSE ======================= -->
+<div id="pause-screen" class="overlay" style="display:none">
+  <div class="title-card small">
+    <h2>JEDA</h2>
+    <p class="title-sub">Tekan P untuk lanjut terbang.</p>
+    <button id="btn-resume" class="btn primary">LANJUT</button>
+    <button id="btn-quit" class="btn">KE MENU</button>
+  </div>
+</div>
+
+<!-- ======================= DEBRIEF ======================= -->
+<div id="debrief-screen" class="overlay" style="display:none">
+  <div class="title-card small">
+    <div class="title-kicker" id="debrief-kicker">SORTIE SELESAI</div>
+    <h2 id="debrief-title">RING RUN — SELESAI</h2>
+    <div id="debrief-lines"></div>
+    <div id="debrief-total"></div>
+    <div class="debrief-btns">
+      <button id="btn-next" class="btn primary">SORTIE BERIKUTNYA</button>
+      <button id="btn-retry" class="btn">ULANGI</button>
+      <button id="btn-menu" class="btn">MENU</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
